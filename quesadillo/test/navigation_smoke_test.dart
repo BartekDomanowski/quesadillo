@@ -14,7 +14,6 @@ import 'package:quesadillo/features/progress/domain/progress_cubit.dart';
 import 'package:quesadillo/features/settings/settings_cubit.dart';
 import 'package:quesadillo/features/settings/settings_repository.dart';
 import 'package:quesadillo/router.dart';
-import 'package:quesadillo/screens/course_overview.dart';
 import 'package:quesadillo/screens/lesson_screen.dart';
 import 'package:quesadillo/widgets/answer_tile.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -252,84 +251,5 @@ void main() {
 
     expect(find.byType(LessonScreen), findsNothing);
     expectVisible('Najpierw ukończ poprzednie lekcje.');
-  });
-
-  testWidgets('reset progress then finishing a lesson moves the current one', (
-    tester,
-  ) async {
-    await openApp(
-      tester,
-      '/profile',
-      initialValues: {
-        'progress_u1':
-            '{"completedLessonIds":["sql_select_01","sql_where_02",'
-            '"sql_order_03","sql_count_04"],"points":120,"mistakes":[]}',
-      },
-    );
-    await tester.scrollUntilVisible(
-      find.text('Resetuj postęp'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
-    await tapVisible(tester, 'Resetuj postęp');
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Ścieżka'),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    Future<void> expectNodes(List<IconData> icons, String percent) async {
-      final scrollable = find.byType(Scrollable).last;
-      await tester.drag(scrollable, const Offset(0, 2000));
-      await tester.pumpAndSettle();
-      expectVisible(percent);
-      final ids = [for (final lesson in CourseOverview.firstPath) lesson.id];
-      for (final (index, id) in ids.indexed) {
-        await tester.scrollUntilVisible(
-          find.byKey(ValueKey('node_$id')),
-          200,
-          scrollable: scrollable,
-        );
-        expect(
-          find.descendant(
-            of: find.byKey(ValueKey('node_$id')),
-            matching: find.byIcon(icons[index]),
-          ),
-          findsOneWidget,
-        );
-      }
-      await tester.drag(scrollable, const Offset(0, 2000));
-      await tester.pumpAndSettle();
-    }
-
-    await expectNodes([
-      Icons.play_arrow_rounded,
-      Icons.lock_outline_rounded,
-      Icons.lock_outline_rounded,
-      Icons.lock_outline_rounded,
-    ], '0%');
-
-    await tapVisible(tester, 'SELECT');
-    await tapVisible(tester, 'Dwa wiersze: ser i chleb');
-    await tapVisible(tester, 'Sprawdź');
-    await tapVisible(tester, 'Dalej');
-    await tapVisible(tester, 'Sprawdź');
-    await tapVisible(tester, 'Dalej');
-    await tester.drag(find.byType(ListView).last, const Offset(0, -300));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(AnswerTile, 'cena'));
-    await tester.pumpAndSettle();
-    await tapVisible(tester, 'Sprawdź');
-    await tapVisible(tester, 'Dalej');
-    await tapVisible(tester, 'Dalej');
-
-    await expectNodes([
-      Icons.check_rounded,
-      Icons.play_arrow_rounded,
-      Icons.lock_outline_rounded,
-      Icons.lock_outline_rounded,
-    ], '25%');
   });
 }

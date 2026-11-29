@@ -5,7 +5,6 @@ import 'package:quesadillo/app_colors.dart';
 import 'package:quesadillo/app_theme.dart';
 import 'package:quesadillo/features/auth/auth_cubit.dart';
 import 'package:quesadillo/features/auth/password_reset.dart';
-import 'package:quesadillo/features/progress/domain/progress_cubit.dart';
 import 'package:quesadillo/features/settings/settings_cubit.dart';
 import 'package:quesadillo/screens/course_overview.dart';
 import 'package:quesadillo/widgets/ui_parts.dart';
@@ -171,11 +170,6 @@ class const ProfileScreen({super.key}) extends StatelessWidget {
                     onTap: email.isEmpty
                         ? null
                         : () => PasswordReset.send(context, email),
-                  ),
-                  const Divider(height: 1, color: AppColors.surfaceVariant),
-                  _Row(
-                    label: 'Resetuj postęp',
-                    onTap: () => context.read<ProgressCubit>().reset(),
                   ),
                   const Divider(height: 1, color: AppColors.surfaceVariant),
                   _Row(

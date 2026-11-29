@@ -12,10 +12,6 @@ class ProgressRepository({required final SharedPreferences preferences}) {
     return Progress.fromJson(jsonDecode(text) as Map<String, dynamic>);
   }
 
-  Future<void> clear(String uid) async {
-    await preferences.remove('progress_$uid');
-  }
-
   Future<void> save(String uid, Progress progress) async {
     await preferences.setString('progress_$uid', jsonEncode(progress.toJson()));
   }

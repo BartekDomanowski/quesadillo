@@ -13,15 +13,6 @@ class ProgressCubit({required final ProgressRepository repository})
     emit(repository.load(uid));
   }
 
-  Future<void> reset() async {
-    final uid = _uid;
-    if (uid == null) {
-      return;
-    }
-    await repository.clear(uid);
-    emit(const Progress());
-  }
-
   Future<void> completeLesson({
     required String lessonId,
     required int earnedPoints,
