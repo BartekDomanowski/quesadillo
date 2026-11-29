@@ -1,0 +1,51 @@
+{
+  "id": "python_functions_04",
+  "revision": 2,
+  "title": "Funkcje",
+  "steps": [
+    {
+      "id": "python_functions_choice",
+      "type": "choice",
+      "prompt": "Co wypisze ten program?",
+      "code": "def f(a, b):\n    return a - b\n\nprint(f(2, 5))",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "-3"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "f(2, 5) oblicza 2 - 5, czyli -3. def tworzy funkcję, a return oddaje jej wynik tam, gdzie ją wywołano."
+    },
+    {
+      "id": "python_functions_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij słowo tak, żeby funkcja oddawała podwojoną liczbę.",
+      "code": "def podwoj(x):\n    ___ x * 2",
+      "options": [
+        {
+          "id": "a",
+          "text": "print"
+        },
+        {
+          "id": "b",
+          "text": "return"
+        },
+        {
+          "id": "c",
+          "text": "def"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "return oddaje wynik z funkcji. print tylko by go wypisał."
+    }
+  ]
+}

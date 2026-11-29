@@ -1,0 +1,51 @@
+{
+  "id": "excel_index_03",
+  "revision": 2,
+  "title": "INDEKS i PODAJ.POZYCJĘ",
+  "steps": [
+    {
+      "id": "excel_index_choice",
+      "type": "choice",
+      "prompt": "B2:B4 to Warszawa, Kraków, Gdańsk. Co zwróci formuła?",
+      "code": "=PODAJ.POZYCJĘ(\"Kraków\";B2:B4;0)",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "Kraków"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Kraków jest drugi w zakresie B2:B4. PODAJ.POZYCJĘ zwraca numer pozycji wartości w zakresie, a INDEKS zwraca wartość z podanej pozycji. Razem działają jak wyszukiwanie."
+    },
+    {
+      "id": "excel_index_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij typ dopasowania tak, żeby szukać dokładnej wartości.",
+      "code": "=PODAJ.POZYCJĘ(\"Kraków\";B2:B4;___)",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "0"
+        },
+        {
+          "id": "c",
+          "text": "-1"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "0 oznacza dokładne dopasowanie. 1 i -1 szukają przybliżenia w posortowanym zakresie."
+    }
+  ]
+}

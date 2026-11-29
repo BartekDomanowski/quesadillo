@@ -1,0 +1,51 @@
+{
+  "id": "excel_nested_if_04",
+  "revision": 2,
+  "title": "Zagnieżdżone JEŻELI",
+  "steps": [
+    {
+      "id": "excel_nested_choice",
+      "type": "choice",
+      "prompt": "B2 = 70. Co zwróci formuła?",
+      "code": "=JEŻELI(B2>=90;\"celujący\";JEŻELI(B2>=50;\"dostateczny\";\"niedostateczny\"))",
+      "options": [
+        {
+          "id": "a",
+          "text": "celujący"
+        },
+        {
+          "id": "b",
+          "text": "dostateczny"
+        },
+        {
+          "id": "c",
+          "text": "niedostateczny"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "70 nie spełnia B2>=90, ale spełnia B2>=50. W miejsce wartości „gdy fałsz” można wstawić kolejne JEŻELI. Excel sprawdza warunki po kolei i zatrzymuje się na pierwszym prawdziwym."
+    },
+    {
+      "id": "excel_nested_choice2",
+      "type": "choice",
+      "prompt": "B2 = 30. Co zwróci ta sama formuła?",
+      "options": [
+        {
+          "id": "a",
+          "text": "celujący"
+        },
+        {
+          "id": "b",
+          "text": "dostateczny"
+        },
+        {
+          "id": "c",
+          "text": "niedostateczny"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Żaden warunek nie jest spełniony, więc zostaje ostatnia wartość.",
+      "code": "=JEŻELI(B2>=90;\"celujący\";JEŻELI(B2>=50;\"dostateczny\";\"niedostateczny\"))"
+    }
+  ]
+}

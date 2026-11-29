@@ -1,0 +1,51 @@
+{
+  "id": "python_dict_04",
+  "revision": 2,
+  "title": "Słowniki",
+  "steps": [
+    {
+      "id": "python_dict_choice",
+      "type": "choice",
+      "prompt": "Co wypisze ten program?",
+      "code": "oceny = {\"Ala\": 5, \"Olek\": 4}\noceny[\"Ewa\"] = 3\nprint(len(oceny))",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Dodaliśmy trzecią parę, więc len zwraca 3. Słownik przechowuje pary klucz: wartość. Wartość odczytujemy przez słownik[klucz], a przypisanie do nowego klucza dodaje parę."
+    },
+    {
+      "id": "python_dict_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij klucz tak, żeby program wypisał 5.",
+      "code": "oceny = {\"Ala\": 5, \"Olek\": 4}\nprint(oceny[___])",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Ala\""
+        },
+        {
+          "id": "b",
+          "text": "Ala"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Klucz to napis \"Ala\". Bez cudzysłowu Python szukałby zmiennej Ala."
+    }
+  ]
+}

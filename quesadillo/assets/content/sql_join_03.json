@@ -1,0 +1,123 @@
+{
+  "id": "sql_join_03",
+  "revision": 3,
+  "title": "Aliasy tabel",
+  "steps": [
+    {
+      "id": "sql_alias_choice",
+      "type": "choice",
+      "prompt": "Co oznacza u w tym zapytaniu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "kolumnę imie"
+        },
+        {
+          "id": "b",
+          "text": "tabelę uczniowie"
+        },
+        {
+          "id": "c",
+          "text": "tabelę klasy"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Zapis FROM uczniowie u nadaje tabeli uczniowie alias u. Tabela uczniowie ma kolumny imie i klasa_id, a tabela klasy kolumny id i nazwa. Po nazwie tabeli można dać krótki alias i używać go zamiast pełnej nazwy.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "Ala",
+              "1"
+            ],
+            [
+              "Olek",
+              "2"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ],
+            [
+              "2",
+              "3B"
+            ]
+          ]
+        }
+      ],
+      "code": "SELECT u.imie, k.nazwa\nFROM uczniowie u\nJOIN klasy k ON u.klasa_id = k.id;"
+    },
+    {
+      "id": "sql_alias_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij alias w warunku łączenia.",
+      "code": "SELECT u.imie, k.nazwa\nFROM uczniowie u\nJOIN klasy k ON u.klasa_id = ___.id;",
+      "options": [
+        {
+          "id": "a",
+          "text": "u"
+        },
+        {
+          "id": "b",
+          "text": "k"
+        },
+        {
+          "id": "c",
+          "text": "klasy_id"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Kolumna id należy do tabeli klasy, a ta ma alias k.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "Ala",
+              "1"
+            ],
+            [
+              "Olek",
+              "2"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ],
+            [
+              "2",
+              "3B"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "excel_countif_03",
+  "revision": 2,
+  "title": "LICZ.JEŻELI",
+  "steps": [
+    {
+      "id": "excel_countif_choice",
+      "type": "choice",
+      "prompt": "W B2:B6 są liczby 25, 30, 41, 12, 30. Co zwróci formuła?",
+      "code": "=LICZ.JEŻELI(B2:B6;\">=30\")",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Warunek >=30 spełniają 30, 41 i 30. LICZ.JEŻELI liczy komórki z zakresu, które spełniają kryterium. Kryterium z operatorem piszemy w cudzysłowie."
+    },
+    {
+      "id": "excel_countif_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij kryterium tak, żeby policzyć wyniki od 30 w górę.",
+      "code": "=LICZ.JEŻELI(B2:B6;___)",
+      "options": [
+        {
+          "id": "a",
+          "text": "\">=30\""
+        },
+        {
+          "id": "b",
+          "text": ">=30"
+        },
+        {
+          "id": "c",
+          "text": "\"30\""
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Kryterium z operatorem musi być napisem w cudzysłowie. \"30\" liczyłoby tylko równe 30."
+    }
+  ]
+}

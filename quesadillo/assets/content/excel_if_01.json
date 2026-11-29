@@ -1,0 +1,95 @@
+{
+  "id": "excel_if_01",
+  "revision": 3,
+  "title": "Funkcja JEŻELI",
+  "steps": [
+    {
+      "id": "excel_if_choice",
+      "type": "choice",
+      "prompt": "W komórce B2 jest 30. Co zwróci formuła?",
+      "code": "=JEŻELI(B2>=30;\"zdał\";\"nie zdał\")",
+      "options": [
+        {
+          "id": "a",
+          "text": "zdał"
+        },
+        {
+          "id": "b",
+          "text": "nie zdał"
+        },
+        {
+          "id": "c",
+          "text": "PRAWDA"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "30 >= 30 jest prawdą, więc formuła zwraca drugi argument, czyli zdał. JEŻELI sprawdza warunek i zwraca jedną z dwóch wartości. Argumenty oddziela średnik."
+    },
+    {
+      "id": "excel_if_gap_operator",
+      "type": "gap",
+      "prompt": "Uzupełnij operator tak, żeby 30 punktów i więcej dawało zdał.",
+      "code": "=JEŻELI(B2___30;\"zdał\";\"nie zdał\")",
+      "options": [
+        {
+          "id": "a",
+          "text": ">"
+        },
+        {
+          "id": "b",
+          "text": ">="
+        },
+        {
+          "id": "c",
+          "text": "<="
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Operator >= oznacza „większe lub równe”, więc obejmuje też dokładnie 30."
+    },
+    {
+      "id": "excel_if_nested",
+      "type": "choice",
+      "prompt": "W komórce B2 jest 45. Co zwróci formuła?",
+      "code": "=JEŻELI(B2>=90;\"celujący\";JEŻELI(B2>=30;\"zdał\";\"nie zdał\"))",
+      "options": [
+        {
+          "id": "a",
+          "text": "zdał"
+        },
+        {
+          "id": "b",
+          "text": "celujący"
+        },
+        {
+          "id": "c",
+          "text": "nie zdał"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "45 >= 90 to fałsz, więc liczy się wewnętrzne JEŻELI. Tam 45 >= 30 to prawda, więc wynik to zdał."
+    },
+    {
+      "id": "excel_if_gap_name",
+      "type": "gap",
+      "prompt": "Uzupełnij nazwę funkcji.",
+      "code": "=___(B2>=30;\"zdał\";\"nie zdał\")",
+      "options": [
+        {
+          "id": "a",
+          "text": "LICZ.JEŻELI"
+        },
+        {
+          "id": "b",
+          "text": "SUMA"
+        },
+        {
+          "id": "c",
+          "text": "JEŻELI"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Funkcja wybierająca wartość zależnie od warunku to JEŻELI. Excel nie rozróżnia wielkości liter w nazwach funkcji."
+    }
+  ]
+}

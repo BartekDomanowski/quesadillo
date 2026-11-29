@@ -1,0 +1,97 @@
+{
+  "id": "sql_count_04",
+  "revision": 3,
+  "title": "Liczenie wierszy z COUNT",
+  "steps": [
+    {
+      "id": "sql_count_choice",
+      "type": "choice",
+      "prompt": "Co zwróci to zapytanie?",
+      "code": "SELECT COUNT(*) FROM produkty WHERE cena > 4;",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Droższe niż 4 są ser i chleb, więc COUNT(*) zwraca 2. Tabela produkty ma kolumny nazwa i cena oraz trzy wiersze: ser (12), chleb (5) i mleko (3). COUNT(*) zwraca liczbę wierszy, które zostały po WHERE.",
+      "tables": [
+        {
+          "name": "produkty",
+          "columns": [
+            "nazwa",
+            "cena"
+          ],
+          "rows": [
+            [
+              "ser",
+              "12"
+            ],
+            [
+              "chleb",
+              "5"
+            ],
+            [
+              "mleko",
+              "3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_count_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij funkcję tak, żeby zapytanie zwróciło 3.",
+      "code": "SELECT ___(*) FROM produkty;",
+      "options": [
+        {
+          "id": "a",
+          "text": "SUM"
+        },
+        {
+          "id": "b",
+          "text": "COUNT"
+        },
+        {
+          "id": "c",
+          "text": "MAX"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "COUNT(*) liczy wszystkie trzy wiersze. SUM i MAX potrzebują kolumny z liczbami.",
+      "tables": [
+        {
+          "name": "produkty",
+          "columns": [
+            "nazwa",
+            "cena"
+          ],
+          "rows": [
+            [
+              "ser",
+              "12"
+            ],
+            [
+              "chleb",
+              "5"
+            ],
+            [
+              "mleko",
+              "3"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

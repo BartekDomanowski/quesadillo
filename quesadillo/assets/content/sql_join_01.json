@@ -1,0 +1,264 @@
+{
+  "id": "sql_join_01",
+  "revision": 4,
+  "title": "Łączenie dwóch tabel",
+  "steps": [
+    {
+      "id": "sql_join_choice",
+      "type": "choice",
+      "prompt": "Co zwróci to zapytanie?",
+      "code": "SELECT imie, nazwa\nFROM uczniowie\nJOIN klasy ON uczniowie.klasa_id = klasy.id;",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ala – 3A oraz Olek – 3B"
+        },
+        {
+          "id": "b",
+          "text": "Ala – 3B oraz Olek – 3A"
+        },
+        {
+          "id": "c",
+          "text": "Cztery wiersze: każdy uczeń z każdą klasą"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Ala ma klasa_id 1, czyli klasę 3A, a Olek ma klasa_id 2, czyli 3B. Każdy z każdym dałoby złączenie bez warunku ON. Tabela uczniowie ma kolumny id, imie i klasa_id: (1, Ala, 1) i (2, Olek, 2). Tabela klasy ma kolumny id i nazwa: (1, 3A) i (2, 3B). JOIN ... ON łączy wiersze obu tabel, dla których warunek po ON jest prawdziwy.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "id",
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ala",
+              "1"
+            ],
+            [
+              "2",
+              "Olek",
+              "2"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ],
+            [
+              "2",
+              "3B"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_join_order",
+      "type": "ordering",
+      "prompt": "Ułóż zapytanie, które wypisze imię ucznia i nazwę jego klasy.",
+      "fragments": [
+        {
+          "id": "on",
+          "text": "ON uczniowie.klasa_id = klasy.id;"
+        },
+        {
+          "id": "from",
+          "text": "FROM uczniowie"
+        },
+        {
+          "id": "select",
+          "text": "SELECT imie, nazwa"
+        },
+        {
+          "id": "join",
+          "text": "JOIN klasy"
+        }
+      ],
+      "correctOrder": [
+        "select",
+        "from",
+        "join",
+        "on"
+      ],
+      "explanation": "Po FROM z pierwszą tabelą piszemy JOIN z drugą, a warunek łączenia stoi po ON.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "id",
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ala",
+              "1"
+            ],
+            [
+              "2",
+              "Olek",
+              "2"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ],
+            [
+              "2",
+              "3B"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_join_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij warunek łączenia.",
+      "code": "SELECT imie, nazwa\nFROM uczniowie\nJOIN klasy ON uczniowie.klasa_id = klasy.___;",
+      "options": [
+        {
+          "id": "a",
+          "text": "klasa_id"
+        },
+        {
+          "id": "b",
+          "text": "id"
+        },
+        {
+          "id": "c",
+          "text": "nazwa"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "klasa_id ucznia wskazuje na kolumnę id w tabeli klasy.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "id",
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ala",
+              "1"
+            ],
+            [
+              "2",
+              "Olek",
+              "2"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ],
+            [
+              "2",
+              "3B"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_join_missing",
+      "type": "choice",
+      "prompt": "Dopisujemy do tabeli uczniowie wiersz (3, Ewa, 3), ale w tabeli klasy nie ma klasy o id 3. Ile wierszy zwróci teraz to samo zapytanie?",
+      "code": "SELECT imie, nazwa\nFROM uczniowie\nJOIN klasy ON uczniowie.klasa_id = klasy.id;",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Zwykły JOIN zwraca tylko pary spełniające warunek. Ewa nie ma pasującej klasy, więc nie pojawi się w wyniku.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "id",
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ala",
+              "1"
+            ],
+            [
+              "2",
+              "Olek",
+              "2"
+            ],
+            [
+              "3",
+              "Ewa",
+              "3"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ],
+            [
+              "2",
+              "3B"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

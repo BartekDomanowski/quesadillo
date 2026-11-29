@@ -1,0 +1,97 @@
+{
+  "id": "sql_where_02",
+  "revision": 3,
+  "title": "Warunki z AND i OR",
+  "steps": [
+    {
+      "id": "sql_where_choice",
+      "type": "choice",
+      "prompt": "Co zwróci to zapytanie?",
+      "code": "SELECT nazwa FROM produkty WHERE cena > 4 AND cena < 10;",
+      "options": [
+        {
+          "id": "a",
+          "text": "ser i chleb"
+        },
+        {
+          "id": "b",
+          "text": "chleb"
+        },
+        {
+          "id": "c",
+          "text": "ser, chleb i mleko"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Tylko chleb (5) jest jednocześnie droższy niż 4 i tańszy niż 10. Tabela produkty ma kolumny nazwa i cena oraz trzy wiersze: ser (12), chleb (5) i mleko (3). AND łączy warunki, które muszą być spełnione oba, a OR wystarczy, że jeden.",
+      "tables": [
+        {
+          "name": "produkty",
+          "columns": [
+            "nazwa",
+            "cena"
+          ],
+          "rows": [
+            [
+              "ser",
+              "12"
+            ],
+            [
+              "chleb",
+              "5"
+            ],
+            [
+              "mleko",
+              "3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_where_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij słowo tak, żeby zapytanie zwróciło ser i mleko.",
+      "code": "SELECT nazwa FROM produkty WHERE cena > 10 ___ cena < 4;",
+      "options": [
+        {
+          "id": "a",
+          "text": "AND"
+        },
+        {
+          "id": "b",
+          "text": "OR"
+        },
+        {
+          "id": "c",
+          "text": "NOT"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Żaden produkt nie spełnia obu warunków naraz. OR zwraca ser (12 > 10) i mleko (3 < 4).",
+      "tables": [
+        {
+          "name": "produkty",
+          "columns": [
+            "nazwa",
+            "cena"
+          ],
+          "rows": [
+            [
+              "ser",
+              "12"
+            ],
+            [
+              "chleb",
+              "5"
+            ],
+            [
+              "mleko",
+              "3"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "python_for_03",
+  "revision": 2,
+  "title": "Pętla for i range",
+  "steps": [
+    {
+      "id": "python_for_choice",
+      "type": "choice",
+      "prompt": "Co wypisze ten program?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 2 3"
+        },
+        {
+          "id": "b",
+          "text": "0 1 2"
+        },
+        {
+          "id": "c",
+          "text": "0 1 2 3"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "range(3) to 0, 1 i 2, bez 3. range(n) daje liczby od 0 do n - 1, a range(a, b) od a do b - 1. Pętla for przechodzi po nich po kolei.",
+      "code": "for i in range(3):\n    print(i)"
+    },
+    {
+      "id": "python_for_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij lukę tak, żeby program wypisał liczby od 1 do 5.",
+      "code": "for i in range(___):\n    print(i)",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "1, 6"
+        },
+        {
+          "id": "c",
+          "text": "1, 5"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "range(1, 6) zaczyna od 1 i kończy przed 6."
+    },
+    {
+      "id": "python_for_ordering",
+      "type": "ordering",
+      "prompt": "Ułóż program, który wypisze sumę liczb 0, 1, 2 i 3.",
+      "fragments": [
+        {
+          "id": "print",
+          "text": "print(suma)"
+        },
+        {
+          "id": "add",
+          "text": "    suma += i"
+        },
+        {
+          "id": "start",
+          "text": "suma = 0"
+        },
+        {
+          "id": "loop",
+          "text": "for i in range(4):"
+        }
+      ],
+      "correctOrder": [
+        "start",
+        "loop",
+        "add",
+        "print"
+      ],
+      "explanation": "Najpierw zerujemy sumę, w pętli dodajemy kolejne i, a wynik 6 wypisujemy po pętli."
+    }
+  ]
+}

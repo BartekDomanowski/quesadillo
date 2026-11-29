@@ -1,0 +1,95 @@
+{
+  "id": "excel_lookup_01",
+  "revision": 3,
+  "title": "Wyszukiwanie w tabeli",
+  "steps": [
+    {
+      "id": "excel_lookup_choice",
+      "type": "choice",
+      "prompt": "W A2:B4 są kody i miasta: WA – Warszawa, KR – Kraków, GD – Gdańsk. W komórce D2 jest KR. Co zwróci formuła?",
+      "code": "=WYSZUKAJ.PIONOWO(D2;A2:B4;2;FAŁSZ)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kraków"
+        },
+        {
+          "id": "b",
+          "text": "KR"
+        },
+        {
+          "id": "c",
+          "text": "#N/D!"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "KR jest w drugim wierszu tabeli, a kolumna 2 zawiera miasta, więc wynik to Kraków. W A2:B4 są kody i miasta: WA – Warszawa, KR – Kraków, GD – Gdańsk. WYSZUKAJ.PIONOWO szuka wartości w pierwszej kolumnie tabeli i zwraca wartość z kolumny o podanym numerze. FAŁSZ oznacza dokładne dopasowanie."
+    },
+    {
+      "id": "excel_lookup_gap_column",
+      "type": "gap",
+      "prompt": "Uzupełnij numer kolumny tak, żeby formuła zwróciła nazwę miasta.",
+      "code": "=WYSZUKAJ.PIONOWO(D2;A2:B4;___;FAŁSZ)",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Kolumny liczymy od początku zakresu: A to 1, B to 2. Miasta są w B."
+    },
+    {
+      "id": "excel_lookup_missing",
+      "type": "choice",
+      "prompt": "W komórce D2 jest PO, a takiego kodu nie ma w tabeli. Co zwróci formuła?",
+      "code": "=WYSZUKAJ.PIONOWO(D2;A2:B4;2;FAŁSZ)",
+      "options": [
+        {
+          "id": "a",
+          "text": "#N/D!"
+        },
+        {
+          "id": "b",
+          "text": "Gdańsk"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Przy dokładnym dopasowaniu brak szukanej wartości daje błąd #N/D!."
+    },
+    {
+      "id": "excel_lookup_gap_exact",
+      "type": "gap",
+      "prompt": "Uzupełnij ostatni argument tak, żeby wyszukiwanie było dokładne.",
+      "code": "=WYSZUKAJ.PIONOWO(D2;A2:B4;2;___)",
+      "options": [
+        {
+          "id": "a",
+          "text": "FAŁSZ"
+        },
+        {
+          "id": "b",
+          "text": "PRAWDA"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "FAŁSZ (albo 0) wymusza dokładne dopasowanie. Bez niego Excel szuka przybliżenia w posortowanej kolumnie."
+    }
+  ]
+}

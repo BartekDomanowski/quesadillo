@@ -1,0 +1,108 @@
+{
+  "id": "python_lists_01",
+  "revision": 3,
+  "title": "Listy",
+  "steps": [
+    {
+      "id": "python_lists_index",
+      "type": "choice",
+      "prompt": "Co wypisze ten program?",
+      "code": "liczby = [4, 8, 15]\nprint(liczby[1])",
+      "options": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Indeks 0 to 4, a indeks 1 to drugi element, czyli 8. Lista przechowuje wiele wartości w kolejności. Indeksy zaczynają się od 0, a len zwraca liczbę elementów."
+    },
+    {
+      "id": "python_lists_len",
+      "type": "choice",
+      "prompt": "Co wypisze ten program?",
+      "code": "liczby = [4, 8, 15]\nprint(len(liczby))",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Lista ma trzy elementy. Ostatni indeks to 2, ale długość to 3."
+    },
+    {
+      "id": "python_lists_order",
+      "type": "ordering",
+      "prompt": "Ułóż program, który policzy i wypisze sumę elementów listy.",
+      "fragments": [
+        {
+          "id": "loop",
+          "text": "for x in liczby:"
+        },
+        {
+          "id": "print",
+          "text": "print(suma)"
+        },
+        {
+          "id": "list",
+          "text": "liczby = [3, 5, 2]"
+        },
+        {
+          "id": "add",
+          "text": "    suma += x"
+        },
+        {
+          "id": "init",
+          "text": "suma = 0"
+        }
+      ],
+      "correctOrder": [
+        "list",
+        "init",
+        "loop",
+        "add",
+        "print"
+      ],
+      "explanation": "Sumę ustawiamy na 0 przed pętlą, w pętli dodajemy każdy element, a wynik wypisujemy po pętli."
+    },
+    {
+      "id": "python_lists_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij nazwę metody tak, żeby program wypisał [3, 5, 2, 7].",
+      "code": "liczby = [3, 5, 2]\nliczby.___(7)\nprint(liczby)",
+      "options": [
+        {
+          "id": "a",
+          "text": "append"
+        },
+        {
+          "id": "b",
+          "text": "insert"
+        },
+        {
+          "id": "c",
+          "text": "pop"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "append dopisuje element na końcu listy."
+    }
+  ]
+}

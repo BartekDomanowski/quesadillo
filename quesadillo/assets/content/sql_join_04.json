@@ -1,0 +1,139 @@
+{
+  "id": "sql_join_04",
+  "revision": 3,
+  "title": "JOIN z warunkiem WHERE",
+  "steps": [
+    {
+      "id": "sql_join_where_choice",
+      "type": "choice",
+      "prompt": "Co zwróci to zapytanie?",
+      "code": "SELECT imie\nFROM uczniowie\nJOIN klasy ON uczniowie.klasa_id = klasy.id\nWHERE klasy.nazwa = '3A';",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bartek"
+        },
+        {
+          "id": "b",
+          "text": "Ala i Ola"
+        },
+        {
+          "id": "c",
+          "text": "Ala, Ola i Bartek"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Warunek zostawia tylko uczniów klasy 3A. Tabela uczniowie ma kolumny imie i klasa_id, a tabela klasy kolumny id i nazwa. Ala i Ola są w klasie 3A (id 1), a Bartek w 3B (id 2). Po JOIN można filtrować wiersze przez WHERE.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "Ala",
+              "1"
+            ],
+            [
+              "Ola",
+              "1"
+            ],
+            [
+              "Bartek",
+              "2"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ],
+            [
+              "2",
+              "3B"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_join_where_ordering",
+      "type": "ordering",
+      "prompt": "Ułóż zapytanie, które wypisze uczniów klasy 3B.",
+      "fragments": [
+        {
+          "id": "where",
+          "text": "WHERE klasy.nazwa = '3B';"
+        },
+        {
+          "id": "join",
+          "text": "JOIN klasy ON uczniowie.klasa_id = klasy.id"
+        },
+        {
+          "id": "select",
+          "text": "SELECT imie"
+        },
+        {
+          "id": "from",
+          "text": "FROM uczniowie"
+        }
+      ],
+      "correctOrder": [
+        "select",
+        "from",
+        "join",
+        "where"
+      ],
+      "explanation": "JOIN stoi zaraz po FROM, a WHERE na końcu.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "Ala",
+              "1"
+            ],
+            [
+              "Ola",
+              "1"
+            ],
+            [
+              "Bartek",
+              "2"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ],
+            [
+              "2",
+              "3B"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

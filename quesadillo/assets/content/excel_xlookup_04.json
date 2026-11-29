@@ -1,0 +1,51 @@
+{
+  "id": "excel_xlookup_04",
+  "revision": 2,
+  "title": "X.WYSZUKAJ",
+  "steps": [
+    {
+      "id": "excel_xlookup_choice",
+      "type": "choice",
+      "prompt": "A2:A4 to 101, 102, 103, B2:B4 to Ala, Olek, Ewa, a D2 = 103. Co zwróci formuła?",
+      "code": "=X.WYSZUKAJ(D2;A2:A4;B2:B4)",
+      "options": [
+        {
+          "id": "a",
+          "text": "103"
+        },
+        {
+          "id": "b",
+          "text": "Ewa"
+        },
+        {
+          "id": "c",
+          "text": "Ala"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "103 jest trzecie w A2:A4, więc formuła zwraca trzeci element z B2:B4. X.WYSZUKAJ szuka wartości w jednym zakresie i zwraca element z tej samej pozycji w drugim. Domyślnie szuka dokładnie."
+    },
+    {
+      "id": "excel_xlookup_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij zakres, w którym szukamy numeru z D2.",
+      "code": "=X.WYSZUKAJ(D2;___;B2:B4)",
+      "options": [
+        {
+          "id": "a",
+          "text": "B2:B4"
+        },
+        {
+          "id": "b",
+          "text": "A2:A4"
+        },
+        {
+          "id": "c",
+          "text": "D2:D4"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Drugi argument to zakres przeszukiwany, czyli numery w A2:A4."
+    }
+  ]
+}

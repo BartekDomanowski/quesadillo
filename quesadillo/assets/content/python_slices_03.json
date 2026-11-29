@@ -1,0 +1,51 @@
+{
+  "id": "python_slices_03",
+  "revision": 2,
+  "title": "Wycinki list",
+  "steps": [
+    {
+      "id": "python_slices_choice",
+      "type": "choice",
+      "prompt": "Co wypisze ten program?",
+      "code": "liczby = [10, 20, 30, 40, 50]\nprint(liczby[:2])",
+      "options": [
+        {
+          "id": "a",
+          "text": "[10, 20]"
+        },
+        {
+          "id": "b",
+          "text": "[10, 20, 30]"
+        },
+        {
+          "id": "c",
+          "text": "[20, 30]"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "[:2] bierze elementy o indeksach 0 i 1. Wycinek lista[a:b] bierze elementy od indeksu a do b - 1. Pominięte a to początek, a pominięte b to koniec."
+    },
+    {
+      "id": "python_slices_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij lukę tak, żeby program wypisał [30, 40, 50].",
+      "code": "liczby = [10, 20, 30, 40, 50]\nprint(liczby[___:])",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "30 ma indeks 2, a pusty koniec oznacza „do końca listy”."
+    }
+  ]
+}

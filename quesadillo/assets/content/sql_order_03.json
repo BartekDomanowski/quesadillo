@@ -1,0 +1,105 @@
+{
+  "id": "sql_order_03",
+  "revision": 3,
+  "title": "Sortowanie z ORDER BY",
+  "steps": [
+    {
+      "id": "sql_order_choice",
+      "type": "choice",
+      "prompt": "W jakiej kolejności będą nazwy?",
+      "code": "SELECT nazwa FROM produkty ORDER BY cena DESC;",
+      "options": [
+        {
+          "id": "a",
+          "text": "ser, chleb, mleko"
+        },
+        {
+          "id": "b",
+          "text": "mleko, chleb, ser"
+        },
+        {
+          "id": "c",
+          "text": "chleb, mleko, ser"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "DESC sortuje od największej ceny: ser (12), chleb (5), mleko (3). Tabela produkty ma kolumny nazwa i cena oraz trzy wiersze: ser (12), chleb (5) i mleko (3). ORDER BY sortuje wyniki rosnąco, a ze słowem DESC malejąco.",
+      "tables": [
+        {
+          "name": "produkty",
+          "columns": [
+            "nazwa",
+            "cena"
+          ],
+          "rows": [
+            [
+              "ser",
+              "12"
+            ],
+            [
+              "chleb",
+              "5"
+            ],
+            [
+              "mleko",
+              "3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_order_ordering",
+      "type": "ordering",
+      "prompt": "Ułóż zapytanie, które wypisze tańsze niż 10 produkty od najtańszego.",
+      "fragments": [
+        {
+          "id": "order",
+          "text": "ORDER BY cena;"
+        },
+        {
+          "id": "select",
+          "text": "SELECT nazwa"
+        },
+        {
+          "id": "where",
+          "text": "WHERE cena < 10"
+        },
+        {
+          "id": "from",
+          "text": "FROM produkty"
+        }
+      ],
+      "correctOrder": [
+        "select",
+        "from",
+        "where",
+        "order"
+      ],
+      "explanation": "WHERE idzie przed ORDER BY, bo najpierw filtrujemy wiersze, a potem je sortujemy.",
+      "tables": [
+        {
+          "name": "produkty",
+          "columns": [
+            "nazwa",
+            "cena"
+          ],
+          "rows": [
+            [
+              "ser",
+              "12"
+            ],
+            [
+              "chleb",
+              "5"
+            ],
+            [
+              "mleko",
+              "3"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "excel_lookup_02",
+  "revision": 2,
+  "title": "Odwołania bezwzględne",
+  "steps": [
+    {
+      "id": "excel_abs_choice",
+      "type": "choice",
+      "prompt": "Formułę z E2 kopiujemy do E3. Jak będzie wyglądał zakres w E3, jeśli w E2 było A2:B4 bez $?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A2:B4"
+        },
+        {
+          "id": "b",
+          "text": "A3:B5"
+        },
+        {
+          "id": "c",
+          "text": "B3:C5"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Bez $ każde odwołanie przesuwa się o jeden wiersz, więc zakres ucieka w dół. Przy kopiowaniu formuły w dół Excel przesuwa odwołania. Znak $ blokuje kolumnę lub wiersz, więc $A$2:$B$4 zostaje bez zmian."
+    },
+    {
+      "id": "excel_abs_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij zakres tak, żeby formułę dało się bezpiecznie kopiować w dół.",
+      "code": "=WYSZUKAJ.PIONOWO(D2;___;2;FAŁSZ)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A2:B4"
+        },
+        {
+          "id": "b",
+          "text": "$A$2:$B$4"
+        },
+        {
+          "id": "c",
+          "text": "$A2:B4"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Tylko $A$2:$B$4 blokuje oba końce zakresu."
+    }
+  ]
+}

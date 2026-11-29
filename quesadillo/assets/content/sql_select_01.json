@@ -1,0 +1,133 @@
+{
+  "id": "sql_select_01",
+  "revision": 4,
+  "title": "Pierwsze SELECT",
+  "steps": [
+    {
+      "id": "sql_select_choice",
+      "type": "choice",
+      "prompt": "Co zwróci to zapytanie?",
+      "code": "SELECT nazwa FROM produkty;",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dwa wiersze: ser i chleb"
+        },
+        {
+          "id": "b",
+          "text": "Dwa wiersze: 12 i 5"
+        },
+        {
+          "id": "c",
+          "text": "Dwa wiersze: ser 12 i chleb 5"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Wybraliśmy tylko kolumnę nazwa, więc dostajemy nazwy z obu wierszy, bez cen. Tabela produkty ma kolumny nazwa i cena oraz dwa wiersze: ser (12) i chleb (5). SELECT wybiera kolumny, a FROM wskazuje tabelę.",
+      "tables": [
+        {
+          "name": "produkty",
+          "columns": [
+            "nazwa",
+            "cena"
+          ],
+          "rows": [
+            [
+              "ser",
+              "12"
+            ],
+            [
+              "chleb",
+              "5"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_select_order",
+      "type": "ordering",
+      "prompt": "Ułóż zapytanie, które zwróci nazwy produktów droższych niż 6.",
+      "fragments": [
+        {
+          "id": "where",
+          "text": "WHERE cena > 6;"
+        },
+        {
+          "id": "select",
+          "text": "SELECT nazwa"
+        },
+        {
+          "id": "from",
+          "text": "FROM produkty"
+        }
+      ],
+      "correctOrder": [
+        "select",
+        "from",
+        "where"
+      ],
+      "explanation": "Kolejność to SELECT z kolumnami, FROM z tabelą, a na końcu WHERE z warunkiem. WHERE zostawia tylko wiersze spełniające warunek. Piszemy je po FROM.",
+      "tables": [
+        {
+          "name": "produkty",
+          "columns": [
+            "nazwa",
+            "cena"
+          ],
+          "rows": [
+            [
+              "ser",
+              "12"
+            ],
+            [
+              "chleb",
+              "5"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_select_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij nazwę kolumny tak, żeby zapytanie zwróciło 12.",
+      "code": "SELECT ___ FROM produkty WHERE cena > 6;",
+      "explanation": "Warunek zostawia tylko ser, a 12 to jego cena, więc wybieramy kolumnę cena.",
+      "options": [
+        {
+          "id": "a",
+          "text": "nazwa"
+        },
+        {
+          "id": "b",
+          "text": "cena"
+        },
+        {
+          "id": "c",
+          "text": "produkty"
+        }
+      ],
+      "correctOptionId": "b",
+      "tables": [
+        {
+          "name": "produkty",
+          "columns": [
+            "nazwa",
+            "cena"
+          ],
+          "rows": [
+            [
+              "ser",
+              "12"
+            ],
+            [
+              "chleb",
+              "5"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

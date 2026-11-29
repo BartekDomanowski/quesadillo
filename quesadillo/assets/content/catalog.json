@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 2,
+  "locale": "pl",
+  "sections": [
+    {
+      "id": "sql",
+      "title": "SQL",
+      "paths": [
+        {
+          "id": "sql_basics",
+          "title": "SQL dla początkujących",
+          "lessons": [
+            {
+              "id": "sql_select_01",
+              "file": "assets/content/sql_select_01.json"
+            },
+            {
+              "id": "sql_where_02",
+              "file": "assets/content/sql_where_02.json"
+            },
+            {
+              "id": "sql_order_03",
+              "file": "assets/content/sql_order_03.json"
+            },
+            {
+              "id": "sql_count_04",
+              "file": "assets/content/sql_count_04.json"
+            }
+          ]
+        },
+        {
+          "id": "sql_joins",
+          "title": "Łączenie tabel",
+          "lessons": [
+            {
+              "id": "sql_join_01",
+              "file": "assets/content/sql_join_01.json"
+            },
+            {
+              "id": "sql_join_02",
+              "file": "assets/content/sql_join_02.json"
+            },
+            {
+              "id": "sql_join_03",
+              "file": "assets/content/sql_join_03.json"
+            },
+            {
+              "id": "sql_join_04",
+              "file": "assets/content/sql_join_04.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "paths": [
+        {
+          "id": "python_basics",
+          "title": "Python od zera",
+          "lessons": [
+            {
+              "id": "python_variables_01",
+              "file": "assets/content/python_variables_01.json"
+            },
+            {
+              "id": "python_if_02",
+              "file": "assets/content/python_if_02.json"
+            },
+            {
+              "id": "python_for_03",
+              "file": "assets/content/python_for_03.json"
+            },
+            {
+              "id": "python_functions_04",
+              "file": "assets/content/python_functions_04.json"
+            }
+          ]
+        },
+        {
+          "id": "python_collections",
+          "title": "Listy w Pythonie",
+          "lessons": [
+            {
+              "id": "python_lists_01",
+              "file": "assets/content/python_lists_01.json"
+            },
+            {
+              "id": "python_len_02",
+              "file": "assets/content/python_len_02.json"
+            },
+            {
+              "id": "python_slices_03",
+              "file": "assets/content/python_slices_03.json"
+            },
+            {
+              "id": "python_dict_04",
+              "file": "assets/content/python_dict_04.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "excel",
+      "title": "Excel",
+      "paths": [
+        {
+          "id": "excel_logic",
+          "title": "Funkcje logiczne",
+          "lessons": [
+            {
+              "id": "excel_if_01",
+              "file": "assets/content/excel_if_01.json"
+            },
+            {
+              "id": "excel_and_02",
+              "file": "assets/content/excel_and_02.json"
+            },
+            {
+              "id": "excel_countif_03",
+              "file": "assets/content/excel_countif_03.json"
+            },
+            {
+              "id": "excel_nested_if_04",
+              "file": "assets/content/excel_nested_if_04.json"
+            }
+          ]
+        },
+        {
+          "id": "excel_lookup",
+          "title": "Wyszukiwanie danych",
+          "lessons": [
+            {
+              "id": "excel_lookup_01",
+              "file": "assets/content/excel_lookup_01.json"
+            },
+            {
+              "id": "excel_lookup_02",
+              "file": "assets/content/excel_lookup_02.json"
+            },
+            {
+              "id": "excel_index_03",
+              "file": "assets/content/excel_index_03.json"
+            },
+            {
+              "id": "excel_xlookup_04",
+              "file": "assets/content/excel_xlookup_04.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

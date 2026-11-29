@@ -1,0 +1,114 @@
+{
+  "id": "sql_join_02",
+  "revision": 3,
+  "title": "LEFT JOIN",
+  "steps": [
+    {
+      "id": "sql_left_choice",
+      "type": "choice",
+      "prompt": "Co zwróci to zapytanie?",
+      "code": "SELECT imie, nazwa\nFROM uczniowie\nLEFT JOIN klasy ON uczniowie.klasa_id = klasy.id;",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ala 3A"
+        },
+        {
+          "id": "b",
+          "text": "Ala 3A oraz Olek NULL"
+        },
+        {
+          "id": "c",
+          "text": "Olek NULL"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "LEFT JOIN zostawia Olka, a brak klasy pokazuje jako NULL. Tabela uczniowie ma kolumny imie i klasa_id, a tabela klasy kolumny id i nazwa. Ala ma klasa_id 1, a Olek nie ma klasy (NULL). Klasa o id 1 to 3A. LEFT JOIN zostawia wszystkie wiersze z lewej tabeli, nawet bez pary.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "Ala",
+              "1"
+            ],
+            [
+              "Olek",
+              "NULL"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql_left_inner",
+      "type": "choice",
+      "prompt": "A co zwróci zwykły JOIN dla tych samych danych?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ala 3A"
+        },
+        {
+          "id": "b",
+          "text": "Ala 3A oraz Olek NULL"
+        },
+        {
+          "id": "c",
+          "text": "nic"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "JOIN zwraca tylko wiersze, które mają parę w drugiej tabeli, więc Olka nie ma w wyniku.",
+      "tables": [
+        {
+          "name": "uczniowie",
+          "columns": [
+            "imie",
+            "klasa_id"
+          ],
+          "rows": [
+            [
+              "Ala",
+              "1"
+            ],
+            [
+              "Olek",
+              "NULL"
+            ]
+          ]
+        },
+        {
+          "name": "klasy",
+          "columns": [
+            "id",
+            "nazwa"
+          ],
+          "rows": [
+            [
+              "1",
+              "3A"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

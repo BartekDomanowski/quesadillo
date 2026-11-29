@@ -1,0 +1,76 @@
+{
+  "id": "python_variables_01",
+  "revision": 3,
+  "title": "Zmienne i print",
+  "steps": [
+    {
+      "id": "python_variables_choice",
+      "type": "choice",
+      "prompt": "Co wypisze ten program?",
+      "code": "a = 3\nb = a + 2\na = 10\nprint(b)",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "12"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "b dostaje wartość 3 + 2 = 5 w chwili przypisania. Późniejsza zmiana a nie zmienia już b. Znak = zapisuje wartość w zmiennej. print wypisuje wartość na ekran."
+    },
+    {
+      "id": "python_variables_order",
+      "type": "ordering",
+      "prompt": "Ułóż program, który wczyta imię i wypisze powitanie.",
+      "fragments": [
+        {
+          "id": "print",
+          "text": "print(powitanie)"
+        },
+        {
+          "id": "input",
+          "text": "imie = input()"
+        },
+        {
+          "id": "concat",
+          "text": "powitanie = \"Cześć, \" + imie"
+        }
+      ],
+      "correctOrder": [
+        "input",
+        "concat",
+        "print"
+      ],
+      "explanation": "Zmiennej można użyć dopiero po nadaniu jej wartości: najpierw wczytujemy imię, potem budujemy napis, na końcu go wypisujemy."
+    },
+    {
+      "id": "python_variables_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij lukę tak, żeby program wypisał 14.",
+      "code": "x = 7\ny = x * 2\nprint(___)",
+      "options": [
+        {
+          "id": "a",
+          "text": "x"
+        },
+        {
+          "id": "b",
+          "text": "\"y\""
+        },
+        {
+          "id": "c",
+          "text": "y"
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "y ma wartość 7 * 2 = 14, więc wystarczy wypisać y."
+    }
+  ]
+}

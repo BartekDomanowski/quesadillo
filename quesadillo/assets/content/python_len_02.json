@@ -1,0 +1,51 @@
+{
+  "id": "python_len_02",
+  "revision": 2,
+  "title": "Indeksy i len",
+  "steps": [
+    {
+      "id": "python_len_choice",
+      "type": "choice",
+      "prompt": "Co wypisze ten program?",
+      "code": "liczby = [4, 8, 15, 16]\nprint(liczby[-1])",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "16"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Indeks -1 wskazuje ostatni element, czyli 16. Elementy listy numerujemy od 0. Indeks -1 to ostatni element, a len zwraca długość listy."
+    },
+    {
+      "id": "python_len_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij indeks tak, żeby program wypisał 15.",
+      "code": "liczby = [4, 8, 15, 16]\nprint(liczby[___])",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "-1"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Licząc od 0: 4 ma indeks 0, 8 indeks 1, a 15 indeks 2."
+    }
+  ]
+}

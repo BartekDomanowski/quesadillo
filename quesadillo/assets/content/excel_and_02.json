@@ -1,0 +1,51 @@
+{
+  "id": "excel_and_02",
+  "revision": 2,
+  "title": "Funkcje ORAZ i LUB",
+  "steps": [
+    {
+      "id": "excel_and_choice",
+      "type": "choice",
+      "prompt": "B2 = 40, C2 = 20. Co zwróci formuła?",
+      "code": "=JEŻELI(ORAZ(B2>=30;C2>=30);\"zdał\";\"nie zdał\")",
+      "options": [
+        {
+          "id": "a",
+          "text": "zdał"
+        },
+        {
+          "id": "b",
+          "text": "nie zdał"
+        },
+        {
+          "id": "c",
+          "text": "PRAWDA"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "C2 nie spełnia warunku, więc ORAZ daje FAŁSZ i JEŻELI zwraca „nie zdał”. ORAZ zwraca PRAWDA, gdy wszystkie warunki są spełnione, a LUB, gdy spełniony jest choć jeden. Często wstawia się je do JEŻELI."
+    },
+    {
+      "id": "excel_and_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij funkcję tak, żeby wystarczył jeden zaliczony test.",
+      "code": "=JEŻELI(___(B2>=30;C2>=30);\"zdał\";\"nie zdał\")",
+      "options": [
+        {
+          "id": "a",
+          "text": "ORAZ"
+        },
+        {
+          "id": "b",
+          "text": "LUB"
+        },
+        {
+          "id": "c",
+          "text": "SUMA"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "LUB zwraca PRAWDA, gdy spełniony jest co najmniej jeden warunek."
+    }
+  ]
+}

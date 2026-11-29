@@ -1,0 +1,51 @@
+{
+  "id": "python_if_02",
+  "revision": 2,
+  "title": "Instrukcja if",
+  "steps": [
+    {
+      "id": "python_if_choice",
+      "type": "choice",
+      "prompt": "Co wypisze ten program?",
+      "code": "x = 2\nif x > 3:\n    print(\"duże\")\nelse:\n    print(\"małe\")",
+      "options": [
+        {
+          "id": "a",
+          "text": "duże"
+        },
+        {
+          "id": "b",
+          "text": "małe"
+        },
+        {
+          "id": "c",
+          "text": "duże i małe"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "2 nie jest większe od 3, więc wykona się blok po else. if wykonuje wcięty blok tylko wtedy, gdy warunek jest prawdziwy. Blok po else wykona się w przeciwnym razie."
+    },
+    {
+      "id": "python_if_gap",
+      "type": "gap",
+      "prompt": "Uzupełnij operator tak, żeby program wypisał tak.",
+      "code": "x = 10\nif x ___ 10:\n    print(\"tak\")",
+      "options": [
+        {
+          "id": "a",
+          "text": ">"
+        },
+        {
+          "id": "b",
+          "text": ">="
+        },
+        {
+          "id": "c",
+          "text": "<"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": ">= obejmuje też równość, więc dla 10 warunek jest prawdziwy."
+    }
+  ]
+}
