@@ -1,7 +1,6 @@
 narzedzia/
 .DS_Store
 
-quesadillo/lib/firebase_options.dart
 quesadillo/firebase.json
 quesadillo/android/app/google-services.json
 quesadillo/ios/Runner/GoogleService-Info.plist
