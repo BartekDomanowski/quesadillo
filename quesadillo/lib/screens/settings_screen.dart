@@ -2,22 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:quesadillo/app_colors.dart';
-import 'package:quesadillo/features/auth/auth_cubit.dart';
 import 'package:quesadillo/features/settings/app_settings.dart';
 import 'package:quesadillo/features/settings/settings_cubit.dart';
-import 'package:quesadillo/widgets/app_button.dart';
 import 'package:quesadillo/widgets/ui_parts.dart';
 
 class const SettingsScreen({super.key}) extends StatelessWidget {
   static const _languages = {'pl': 'Polski', 'en': 'English'};
-
-  Future<void> _signOut(BuildContext context) async {
-    final router = GoRouter.of(context);
-    FocusManager.instance.primaryFocus?.unfocus();
-    context.read<SettingsCubit>().clear();
-    await context.read<AuthCubit>().signOut();
-    router.go('/');
-  }
 
   List<String> _toggleSection(List<String> paths, String section) {
     final has = paths.any((path) => path.startsWith('${section}_'));
@@ -66,72 +56,65 @@ class const SettingsScreen({super.key}) extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                 children: [
                   const Caption('KURSY'),
-                  _Chips(
+                  Row(
                     children: [
                       for (final section in const ['sql', 'python', 'excel'])
-                        ChoicePill(
-                          label: AppColors.sectionTitle(section),
-                          outlined: true,
-                          selected: settings.paths.any(
-                            (path) => path.startsWith('${section}_'),
-                          ),
-                          onTap: () => cubit.setPaths(
-                            _toggleSection(settings.paths, section),
+                        Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              right: section == 'excel' ? 0 : 12,
+                            ),
+                            child: ChoicePill(
+                              label: AppColors.sectionTitle(section),
+                              outlined: true,
+                              selected: settings.paths.any(
+                                (path) => path.startsWith('${section}_'),
+                              ),
+                              onTap: () => cubit.setPaths(
+                                _toggleSection(settings.paths, section),
+                              ),
+                            ),
                           ),
                         ),
                     ],
                   ),
                   const Caption('DZIENNY CEL'),
-                  _Chips(
-                    children: [
+                  _Dropdown<int>(
+                    value: settings.dailyGoalMinutes,
+                    hint: 'Wybierz',
+                    items: {
                       for (final minutes in SettingsCubit.dailyGoalOptions)
-                        ChoicePill(
-                          label: '$minutes min',
-                          outlined: true,
-                          selected: settings.dailyGoalMinutes == minutes,
-                          onTap: () => cubit.setDailyGoal(minutes),
-                        ),
-                    ],
+                        minutes: '$minutes min',
+                    },
+                    onChanged: (minutes) {
+                      if (minutes != null) {
+                        cubit.setDailyGoal(minutes);
+                      }
+                    },
                   ),
                   const Caption('PRZYPOMNIENIE'),
-                  _Chips(
-                    children: [
+                  _Dropdown<int?>(
+                    value: settings.reminderHour,
+                    hint: 'Wyłącz',
+                    items: {
                       for (final hour in SettingsCubit.reminderHourOptions)
-                        ChoicePill(
-                          label: '$hour:00',
-                          outlined: true,
-                          selected: settings.reminderHour == hour,
-                          onTap: () => cubit.setReminderHour(hour),
-                        ),
-                      ChoicePill(
-                        label: 'Wyłącz',
-                        outlined: true,
-                        selected: settings.reminderHour == null,
-                        onTap: () => cubit.setReminderHour(null),
-                      ),
-                    ],
+                        hour: '$hour:00',
+                      null: 'Wyłącz',
+                    },
+                    onChanged: cubit.setReminderHour,
                   ),
                   const Caption('JĘZYK'),
-                  _Chips(
-                    children: [
-                      for (final entry in _languages.entries)
-                        ChoicePill(
-                          label: entry.value,
-                          outlined: true,
-                          selected: settings.languageCode == entry.key,
-                          onTap: () => cubit.setLanguage(entry.key),
-                        ),
-                    ],
+                  _Dropdown<String>(
+                    value: settings.languageCode,
+                    hint: 'Wybierz',
+                    items: _languages,
+                    onChanged: (code) {
+                      if (code != null) {
+                        cubit.setLanguage(code);
+                      }
+                    },
                   ),
                 ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: AppButton(
-                label: 'Wyloguj się',
-                type: AppButtonType.secondary,
-                onPressed: () => _signOut(context),
               ),
             ),
           ],
@@ -141,10 +124,90 @@ class const SettingsScreen({super.key}) extends StatelessWidget {
   }
 }
 
-class const _Chips({required final List<Widget> children})
-    extends StatelessWidget {
+class const _Dropdown<T>({
+  required final T? value,
+  required final String hint,
+  required final Map<T, String> items,
+  required final ValueChanged<T?> onChanged,
+}) extends StatelessWidget {
+  ButtonStyle _entryStyle(bool selected, TextStyle style) {
+    return ButtonStyle(
+      textStyle: WidgetStatePropertyAll(style),
+      foregroundColor: const WidgetStatePropertyAll(AppColors.text),
+      backgroundColor: WidgetStatePropertyAll(
+        selected ? AppColors.tintYellow : Colors.white,
+      ),
+      overlayColor: const WidgetStatePropertyAll(AppColors.tintYellow),
+      minimumSize: const WidgetStatePropertyAll(Size.fromHeight(52)),
+      padding: const WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: 16),
+      ),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: selected
+              ? const BorderSide(color: AppColors.accent, width: 2)
+              : BorderSide.none,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Wrap(spacing: 12, runSpacing: 12, children: children);
+    const style = TextStyle(
+      fontSize: 20,
+      fontWeight: FontWeight.w700,
+      color: AppColors.text,
+    );
+    return DropdownMenu<T>(
+      initialSelection: value,
+      hintText: hint,
+      expandedInsets: EdgeInsets.zero,
+      requestFocusOnTap: false,
+      textStyle: style,
+      trailingIcon: const Icon(
+        Icons.keyboard_arrow_down_rounded,
+        color: AppColors.textMuted,
+      ),
+      selectedTrailingIcon: const Icon(
+        Icons.keyboard_arrow_up_rounded,
+        color: AppColors.textMuted,
+      ),
+      inputDecorationTheme: InputDecorationThemeData(
+        filled: true,
+        fillColor: Colors.white,
+        hintStyle: style,
+        constraints: const BoxConstraints.tightFor(height: 60),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.outline),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.outline),
+        ),
+      ),
+      menuStyle: MenuStyle(
+        backgroundColor: const WidgetStatePropertyAll(Colors.white),
+        padding: const WidgetStatePropertyAll(EdgeInsets.all(8)),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: AppColors.outline),
+          ),
+        ),
+      ),
+      dropdownMenuEntries: [
+        for (final entry in items.entries)
+          DropdownMenuEntry<T>(
+            value: entry.key,
+            label: entry.value,
+            style: _entryStyle(entry.key == value, style),
+          ),
+      ],
+      onSelected: onChanged,
+    );
   }
 }

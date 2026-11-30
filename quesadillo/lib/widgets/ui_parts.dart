@@ -234,7 +234,10 @@ class const ChoicePill({
           border: border,
           borderRadius: BorderRadius.circular(999),
         ),
-        child: Text(label, style: style),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(label, style: style),
+        ),
       ),
     );
   }

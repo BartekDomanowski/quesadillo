@@ -108,6 +108,8 @@ void main() {
         if (fromSettings) {
           await tester.tap(find.text('Ustawienia'));
           await tester.pumpAndSettle();
+          await tester.tap(find.byIcon(Icons.chevron_left_rounded));
+          await tester.pumpAndSettle();
         }
         await tester.tap(find.text('Wyloguj się').hitTestable().last);
         await tester.pumpAndSettle();
